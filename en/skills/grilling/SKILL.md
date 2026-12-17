@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: When a research design, analysis, outline, revision strategy, or other trade-off needs user alignment, converge one decision at a time with explicit user approval.
+description: Use when a research design, analysis plan, writing, or other decision involves a trade-off that would change the approach and only the user can decide—converge one question and one decision at a time. Matters already covered by existing decisions or decidable by the agent do not enter this workflow.
 ---
 
 # Grilling
