@@ -5,7 +5,7 @@ description: Use when choosing an executor for an independent sub-task, dispatch
 
 # Delegating
 
-Place outsourced work with the right executor while keeping its process and conclusions falsifiable.
+Place suitable outsourced work with the right executor, agreeing on verifiable deliverables and intervention conditions. Track progress from evidence after dispatch and take responsibility for adopted results.
 
 Whether to delegate follows §4 of the standing principles; dispatch mutually independent sub-tasks in parallel within one response.
 
@@ -31,11 +31,17 @@ Whether to delegate follows §4 of the standing principles; dispatch mutually in
 
 ## Delegation is not hand-off
 
-An active status does not prove useful work or correctness. Judge progress by artifacts, counts, logs, and processes. Before dispatching, define what “done” looks like; take over if that artifact is not produced.
+Before dispatching, specify the deliverables, verification evidence, and intervention conditions. Judge progress and quality by actual artifacts and checkable evidence; a running status proves only that the executor is alive.
+
+Waiting after dispatch follows §3 of the standing principles. Intervene upon a completion or error notification, past an agreed deadline, when coordination is needed, or when evidence shows execution drifting from the goal. When reliable observation is unavailable, schedule needed checks according to risk.
+
+Take over based on whether the executor can keep delivering results that meet the requirements.
 
 ## Verify returns
 
 Treat every returned claim as unverified. Check numbers and facts against primary artifacts, challenge the reasons given, and resolve conflicts between results before adopting them.
+
+Before delegating fixes for review comments, decide what to accept or reject under §8 of the standing principles. Hand the executor the problems, boundaries, and acceptance criteria the main agent decided to address. Re-submit for review only when an established process requires it or when specific issues still needing independent judgment can be named, and state that basis when dispatching.
 
 ## Completion criterion
 
