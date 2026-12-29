@@ -11,8 +11,9 @@ Whether to delegate follows §4 of the standing principles; dispatch mutually in
 
 ## Choose the executor
 
-- First state what the task needs—determinism, batch scale, reviewable reasons, or gathering material and acting as it goes—and choose a script, decision model, direct LLM API call, or harness accordingly.
-- When comparing ways to execute, or checking the failure signs specific to the executor in use, read the matching section of [references/executors.md](references/executors.md).
+- First state what the task needs—determinism, batch scale, reviewable reasons, or gathering material and acting as it goes—then decide against what §4 of the standing principles says follows from each of the four kinds of executor.
+- When checking the failure signs specific to the executor used, or comparing the cost of two paths, read the matching section of [references/executors.md](references/executors.md).
+- Once you have decided on an agent (harness), prefer the current host’s native sub-agent when it meets the required model, effort, workspace, permissions, and isolation, which saves a layer of cross-host parameter passing. Use an external harness only when those requirements cannot be met, the user named another combination, or the work must run in parallel outside the host.
 - Honor the model or configuration the user named for every model call: when it cannot be met, report the gap and switch only with the user’s consent; set aside results that the response confirms ran under a different configuration.
 - For calls that cost money, trial runs included, stay within the authorization the user gave; ask before going beyond it.
 - The “Reuse or restart” and “Brief shape” sections below apply only to workers that hold a session.

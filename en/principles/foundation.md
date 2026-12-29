@@ -28,7 +28,16 @@ Choose an execution mode over the full task lifecycle, factoring in repetition, 
 
 When the next step is determined by existing information and settled rules, consolidate it on the execution side—use scripts, batch tools, or host-provided orchestration for loops, filtering, and aggregation. When applying the same flow across multiple items, first determine which ones can run in batches. Return control to the model when intermediate evidence requires judgment. Preserve necessary per-item results, errors, unknowns, and verifiable locators from batch runs.
 
-Executors come in many kinds: scripts, decision models, direct LLM API calls, and harnesses of varying weight. They differ in capability, cost, and failure modes, and tasks differ in what they need; fixing a model or harness first and then finding work for it lets the tool decide the task. Always use a script for a step when you can derive, from the task definition or an accepted specification, that its rule gives the required result for every input within the stated scope, because script output is reproducible and checkable, while a model doing the same work costs more and makes random errors; a model's value lies in judgment. Where that cannot be derived—the rule merely agrees with samples, or the conclusion still depends on context—a script may extract evidence or identify candidates but does not make the final decision: treating unmatched cases as negative silently discards valid results. Use `/delegating` for choosing among executors, dispatch, reuse versus restart, supervision, and verification.
+Common executors fall into four kinds. They differ in nature; they are not a ladder from weak to strong:
+
+- **Script**: follows the rules as written. Input the rules do not cover takes a default, raises an error, or is dropped, and nothing warns you unless the script was written to.
+- **System One model**: reads the material once and answers all the preset questions in one go: picks an option, judges yes or no, scores, and in some models also extracts values from the source text or marks positions. Every answer carries a probability; it writes no text and gives no reasons. It sees only the material it is given; when no option is right, it still picks one; when part of the material is missing, it does not say so, and a wrong answer can still come with high confidence.
+- **LLM (single call)**: takes the material once and writes one answer; it can reason before answering, write freely, or be held to a format. It sees only the material it is given, and it may not say what it left out.
+- **Agent (harness)**: an LLM with tools that finds material, takes action, and decides the next step from what it sees. It also decides when to stop, so "I found everything" is its own claim.
+
+When several kinds are chained, a later step cannot see what an earlier step dropped; treating unmatched cases as negative silently discards valid results.
+
+For what specific models, and the agents on each machine, can and cannot do right now, consult the runtime environment’s calling documentation. For dispatch, reuse versus restart, supervision, and verification, see `/delegating`.
 
 ## 5. Completion discipline
 
